@@ -1,0 +1,503 @@
+/* Azure DevOps Enhanced - Popup Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Azure DevOps Official Colors */
+    --azure-blue: #0078d4;
+    --azure-blue-hover: #106ebe;
+    --azure-light-blue: #deecf9;
+    --azure-dark-blue: #004578;
+    --azure-gray-light: #f3f2f1;
+    --azure-gray: #e1dfdd;
+    --azure-gray-dark: #a19f9d;
+    --azure-text-primary: #323130;
+    --azure-text-secondary: #605e5c;
+    --azure-success: #107c10;
+    --azure-danger: #d13438;
+    --azure-warning: #f7630c;
+    --azure-border: #d2d0ce;
+    --azure-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.133), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.11);
+    --azure-shadow-light: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.11);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.428571429;
+    color: var(--azure-text-primary);
+    background: #ffffff;
+    width: 600px;
+    min-width: 600px;
+    height: 700px;
+    min-height: 500px;
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Header - Azure DevOps Style */
+.popup-header {
+    background: var(--azure-blue);
+    color: #ffffff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--azure-shadow-light);
+}
+
+.popup-header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.popup-header .icon {
+    font-size: 20px;
+}
+
+.version {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Tabs - Azure DevOps Pivot Style */
+.tabs {
+    display: flex;
+    background: #ffffff;
+    border-bottom: 1px solid var(--azure-border);
+    padding: 0 24px;
+}
+
+.tab-button {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    color: var(--azure-text-secondary);
+    transition: all 0.1s ease-out;
+    border-bottom: 2px solid transparent;
+    position: relative;
+}
+
+.tab-button:hover {
+    background: var(--azure-gray-light);
+    color: var(--azure-text-primary);
+}
+
+.tab-button.active {
+    color: var(--azure-blue);
+    border-bottom-color: var(--azure-blue);
+    background: #ffffff;
+    font-weight: 600;
+}
+
+.tab-button:focus {
+    outline: 1px solid var(--azure-blue);
+    outline-offset: -1px;
+}
+
+/* Content */
+.popup-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.tab-content {
+    display: none;
+    padding: 24px;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Elements - Azure DevOps Style */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--azure-text-primary);
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--azure-border);
+    border-radius: 2px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #ffffff;
+    color: var(--azure-text-primary);
+    transition: border-color 0.1s ease-out, box-shadow 0.1s ease-out;
+    min-height: 32px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--azure-blue);
+    box-shadow: inset 0 0 0 1px var(--azure-blue);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--azure-text-secondary);
+    line-height: 1.33;
+}
+
+.form-group small a {
+    color: var(--azure-blue);
+    text-decoration: none;
+}
+
+.form-group small a:hover {
+    text-decoration: underline;
+}
+
+/* Checkboxes - Azure DevOps Style */
+.form-group label input[type="checkbox"] {
+    margin-right: 8px;
+    accent-color: var(--azure-blue);
+    width: 16px;
+    height: 16px;
+}
+
+/* Buttons - Azure DevOps Style */
+.btn {
+    padding: 6px 16px;
+    border: 1px solid var(--azure-border);
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.1s ease-out;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    min-height: 32px;
+    vertical-align: middle;
+    outline: none;
+}
+
+.btn-primary {
+    background: var(--azure-blue);
+    color: #ffffff;
+    border-color: var(--azure-blue);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--azure-blue-hover);
+    border-color: var(--azure-blue-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+    background: var(--azure-dark-blue);
+    border-color: var(--azure-dark-blue);
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: var(--azure-text-primary);
+    border-color: var(--azure-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--azure-gray-light);
+    border-color: var(--azure-gray);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Categories List - Azure DevOps Style */
+#categories-list {
+    margin-bottom: 12px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--azure-gray-light);
+    border: 1px solid var(--azure-border);
+    border-radius: 2px;
+    margin-bottom: 4px;
+}
+
+.category-name {
+    font-weight: 400;
+    color: var(--azure-text-primary);
+}
+
+.remove-category {
+    background: var(--azure-danger);
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.1s ease-out;
+}
+
+.remove-category:hover {
+    background: #a4262c;
+}
+
+.add-category {
+    display: flex;
+    gap: 8px;
+}
+
+.add-category input {
+    flex: 1;
+}
+
+/* Preview Section */
+.preview-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.preview-section h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: var(--azure-text-primary);
+}
+
+#changelog-preview {
+    background: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#changelog-preview a {
+    color: var(--azure-text-primary);
+    text-decoration: none;
+}
+
+#changelog-preview a:hover {
+    text-decoration: underline;
+}
+
+/* About Section */
+.about-section h3,
+.about-section h4 {
+    margin-bottom: 8px;
+    color: var(--azure-text-primary);
+}
+
+.about-section h3 {
+    font-size: 18px;
+}
+
+.about-section h4 {
+    font-size: 14px;
+    margin-top: 16px;
+}
+
+.about-section ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.about-section li {
+    margin-bottom: 4px;
+}
+
+kbd {
+    background: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.stats {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--azure-text-primary);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--secondary-color);
+}
+
+/* Footer - Azure DevOps Style */
+.popup-footer {
+    padding: 16px 24px;
+    background: var(--azure-gray-light);
+    border-top: 1px solid var(--azure-border);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Status Message */
+.status-message {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    color: white;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.status-message.show {
+    opacity: 1;
+}
+
+.status-message.success {
+    background: var(--azure-success);
+}
+
+.status-message.error {
+    background: var(--azure-danger);
+}
+
+.status-message.warning {
+    background: var(--azure-warning);
+}
+
+/* Loading States */
+.loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 450px) {
+    body {
+        width: 450px;
+    }
+}
+
+@media (max-width: 350px) {
+    body {
+        width: 350px;
+    }
+
+    .popup-header {
+        padding: 12px;
+    }
+
+    .popup-header h1 {
+        font-size: 16px;
+    }
+
+    .tab-content {
+        padding: 12px;
+    }
+
+    .popup-footer {
+        padding: 12px;
+        flex-direction: column;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+.preview-text {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: #333;
+    background: white;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+}
+
+#custom-format-group {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border-left: 3px solid #007bff;
+}

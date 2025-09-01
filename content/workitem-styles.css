@@ -1,0 +1,313 @@
+/* Azure DevOps Work Item Enhancement Styles */
+
+/* Deployment Button Container */
+.ado-enhanced-deployment {
+    margin-left: 8px;
+    position: relative;
+}
+
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.toolbar-button {
+    background: #ffffff;
+    border: 1px solid #d2d0ce;
+    border-radius: 2px;
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.1s ease-out;
+    color: #323130;
+    min-height: 32px;
+    vertical-align: middle;
+    outline: none;
+}
+
+.toolbar-button:hover:not(:disabled) {
+    background: #0078d4;
+    color: #ffffff;
+    border-color: #0078d4;
+}
+
+.toolbar-button:active:not(:disabled) {
+    background: #004578;
+    border-color: #004578;
+}
+
+.toolbar-button:disabled,
+.toolbar-button.disabled {
+    background: #f3f2f1;
+    color: #a19f9d;
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.toolbar-button .icon {
+    font-size: 16px;
+}
+
+/* Category Dropdown */
+.category-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #ffffff;
+    border: 1px solid #d2d0ce;
+    border-radius: 2px;
+    box-shadow: 0 6.4px 14.4px 0 rgba(0, 0, 0, 0.132), 0 1.2px 3.6px 0 rgba(0, 0, 0, 0.108);
+    padding: 12px;
+    min-width: 250px;
+    z-index: 1000;
+    margin-top: 2px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.category-dropdown select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d2d0ce;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.428571429;
+    background: #ffffff;
+    color: #323130;
+    transition: border-color 0.1s ease-out, box-shadow 0.1s ease-out;
+    min-height: 32px;
+}
+
+.category-dropdown select:focus {
+    outline: none;
+    border-color: #0078d4;
+    box-shadow: inset 0 0 0 1px #0078d4;
+}
+
+.category-dropdown .btn {
+    padding: 6px 16px;
+    border: 1px solid #d2d0ce;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: all 0.1s ease-out;
+    min-height: 32px;
+    vertical-align: middle;
+    text-align: center;
+    outline: none;
+}
+
+.category-dropdown .btn-primary {
+    background: #0078d4;
+    color: #ffffff;
+    border-color: #0078d4;
+}
+
+.category-dropdown .btn-primary:hover:not(:disabled) {
+    background: #106ebe;
+    border-color: #106ebe;
+}
+
+.category-dropdown .btn-primary:active:not(:disabled) {
+    background: #004578;
+    border-color: #004578;
+}
+
+.category-dropdown .btn-secondary {
+    background: #ffffff;
+    color: #323130;
+    border-color: #d2d0ce;
+}
+
+.category-dropdown .btn-secondary:hover:not(:disabled) {
+    background: #f3f2f1;
+    border-color: #e1dfdd;
+}
+
+.category-dropdown .btn-secondary:active:not(:disabled) {
+    background: #e1dfdd;
+    border-color: #a19f9d;
+}
+
+.category-dropdown .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Slug Generator in Branch Modal */
+.slug-generator {
+    background: var(--ado-enhanced-secondary, #6c757d) !important;
+    color: white !important;
+    border: 1px solid var(--ado-enhanced-secondary, #6c757d) !important;
+    border-radius: 4px !important;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+}
+
+.slug-generator:hover {
+    background: #5a6268 !important;
+    border-color: #545b62 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15) !important;
+}
+
+/* Success state for deployment button */
+.toolbar-button.success {
+    background: var(--ado-enhanced-success, #28a745) !important;
+    color: white !important;
+    border-color: var(--ado-enhanced-success, #28a745) !important;
+}
+
+.toolbar-button.success:hover {
+    background: #218838 !important;
+    border-color: #1e7e34 !important;
+}
+
+/* Integration with Azure DevOps styles */
+.work-item-form-header .ado-enhanced-deployment,
+.work-item-header .ado-enhanced-deployment {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Responsive design for work item page */
+@media (max-width: 768px) {
+    .category-dropdown {
+        right: 0;
+        left: auto;
+        min-width: 200px;
+    }
+
+    .ado-enhanced-deployment {
+        margin-left: 4px;
+    }
+
+    .toolbar-button {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .toolbar-button .icon {
+        font-size: 14px;
+    }
+}
+
+/* Dark mode support - Disabled to maintain light theme
+@media (prefers-color-scheme: dark) {
+    .category-dropdown {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #f7fafc;
+    }
+
+    .category-dropdown select {
+        background: #4a5568;
+        color: #f7fafc;
+        border-color: #4a5568;
+    }
+
+    .category-dropdown .btn-secondary {
+        background: #4a5568;
+        color: #f7fafc;
+        border-color: #4a5568;
+    }
+
+    .category-dropdown .btn-secondary:hover:not(:disabled) {
+        background: #2d3748;
+        border-color: #1a202c;
+    }
+
+    .toolbar-button {
+        background: #4a5568;
+        color: #f7fafc;
+        border-color: #4a5568;
+    }
+
+    .toolbar-button:hover:not(:disabled) {
+        background: #0078d4;
+        color: #ffffff;
+        border-color: #0078d4;
+    }
+}
+*/
+
+/* Loading state for deployment button */
+.toolbar-button.loading {
+    position: relative;
+    color: transparent;
+}
+
+.toolbar-button.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--ado-enhanced-primary, #0078d4);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Tooltip styles */
+.toolbar-button[title]:hover::before {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1001;
+    margin-bottom: 4px;
+}
+
+.toolbar-button[title]:hover::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.8);
+    z-index: 1001;
+}
+
+/* Animation for successful addition */
+.toolbar-button.animate-success {
+    animation: successPulse 0.6s ease;
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}

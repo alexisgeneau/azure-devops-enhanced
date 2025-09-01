@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure DevOps Enhanced - Configuration</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="popup-container">
+    <header class="popup-header">
+        <h1>
+            <span class="icon">⚙️</span>
+            Azure DevOps Enhanced
+        </h1>
+        <div class="version">v1.0.0</div>
+    </header>
+
+    <main class="popup-content">
+        <div class="tabs">
+            <button class="tab-button active" data-tab="general">General</button>
+            <button class="tab-button" data-tab="deployment">Deployment</button>
+            <button class="tab-button" data-tab="branch">Branch Format</button>
+            <button class="tab-button" data-tab="changelog">Changelog</button>
+            <button class="tab-button" data-tab="about">About</button>
+        </div>
+
+        <!-- General Tab -->
+        <div id="general-tab" class="tab-content active">
+            <div class="form-group">
+                <label for="azure-url">Azure DevOps Organization URL</label>
+                <input type="text" id="azure-url" placeholder="https://rexelfrance.visualstudio.com" />
+                <small>URL of your Azure DevOps organization</small>
+            </div>
+
+            <div class="form-group">
+                <label for="project-name">Project Name</label>
+                <input type="text" id="project-name" placeholder="Freshmile" />
+                <small>Name of your Azure DevOps project</small>
+            </div>
+
+            <div class="form-group">
+                <label for="personal-token">Personal Access Token</label>
+                <input type="password" id="personal-token" placeholder="Enter your PAT here..." />
+                <small>Required for API access. <a href="#" id="token-help">How to create?</a></small>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="auto-save-changelog" />
+                    Auto-save changelogs
+                </label>
+                <small>Automatically save generated changelogs to browser storage</small>
+            </div>
+
+            <button class="btn btn-primary" id="test-connection">Test Connection</button>
+        </div>
+
+        <!-- Deployment Tab -->
+        <div id="deployment-tab" class="tab-content">
+            <div class="form-group">
+                <label for="deployment-url">Deployment Ticket URL</label>
+                <input type="text" id="deployment-url" placeholder="https://rexelfrance.visualstudio.com/Freshmile/_workitems/edit/12345" />
+                <small>URL of the main deployment ticket</small>
+            </div>
+
+            <div class="form-group">
+                <label>Deployment Categories</label>
+                <div id="categories-list">
+                    <!-- Categories will be dynamically added here -->
+                </div>
+                <div class="add-category">
+                    <input type="text" id="new-category" placeholder="Park 1.74.2" />
+                    <button class="btn btn-secondary" id="add-category-btn">Add Category</button>
+                </div>
+                <small>Categories for organizing deployment tickets</small>
+            </div>
+
+
+
+            <button class="btn btn-primary" id="auto-detect-categories">Auto-Detect Categories</button>
+        </div>
+
+        <!-- Changelog Tab -->
+        <div id="changelog-tab" class="tab-content">
+            <div class="form-group">
+                <label for="changelog-template">Changelog Template</label>
+                <textarea id="changelog-template" rows="4" placeholder="• [{id}]({url}) | [{type}] {title}"></textarea>
+                <small>Template for changelog generation. Available variables: {id}, {url}, {type}, {title}</small>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="include-tasks" checked />
+                    Include Tasks in changelog
+                </label>
+                <small>Include child tasks when generating changelogs</small>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="group-by-type" />
+                    Group by work item type
+                </label>
+                <small>Group changelog entries by User Story, Feature, Bug, etc.</small>
+            </div>
+
+            <div class="preview-section">
+                <h3>Preview</h3>
+                <div id="changelog-preview">
+                    • <a href="#">29997</a> | [User Story] Configure tous les liens production SiPLEC sur toutes les APP et WEB<br>
+                    • <a href="#">29751</a> | [Task] Gestion des tarifs préférentiel Charge E.Lec par agreements<br>
+                    • <a href="#">28819</a> | [Bug] Refonte de la Resource User
+                </div>
+            </div>
+        </div>
+
+        <!-- Branch Format Tab -->
+        <div id="branch-tab" class="tab-content">
+            <div class="form-group">
+                <label for="branch-naming-format">Branch Naming Format:</label>
+                <select id="branch-naming-format">
+                    <option value="{id}-{title}">ID-Title (30021-fix-login-bug)</option>
+                    <option value="{title}-{id}">Title-ID (fix-login-bug-30021)</option>
+                    <option value="{id}_{title}">ID_Title (30021_fix_login_bug)</option>
+                    <option value="{title}">Title only (fix-login-bug)</option>
+                    <option value="{id}">ID only (30021)</option>
+                    <option value="custom">Custom format</option>
+                </select>
+                <small>Choose how branch names are generated from work items</small>
+            </div>
+
+            <div class="form-group" id="custom-format-group" style="display: none;">
+                <label for="custom-branch-format">Custom Format:</label>
+                <input type="text" id="custom-branch-format" placeholder="{id}-{title}" />
+                <small>Use {id} for work item ID and {title} for title slug. Example: feature/{id}-{title}</small>
+            </div>
+
+            <div class="form-group">
+                <label for="branch-prefix">Branch Prefix:</label>
+                <input type="text" id="branch-prefix" placeholder="feature/" />
+                <small>Prefix to add before generated branch names</small>
+            </div>
+
+            <div class="form-group">
+                <label for="branch-case-format">Text Case Format:</label>
+                <select id="branch-case-format">
+                    <option value="kebab">kebab-case (default)</option>
+                    <option value="snake">snake_case</option>
+                    <option value="camel">camelCase</option>
+                    <option value="lower">lowercase</option>
+                </select>
+                <small>Format for text transformation in branch names</small>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="remove-special-chars" checked />
+                    Remove special characters and accents
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="max-branch-length">Maximum Length:</label>
+                <input type="number" id="max-branch-length" min="20" max="100" value="50" />
+                <small>Maximum number of characters for branch names</small>
+            </div>
+
+            <div class="preview-section">
+                <h4>Preview:</h4>
+                <div id="branch-preview" class="preview-text">30021-fix-login-bug</div>
+            </div>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about-tab" class="tab-content">
+            <div class="about-section">
+                <h3>Azure DevOps Enhanced</h3>
+                <p>Version 1.0.0</p>
+
+                <h4>Features</h4>
+                <ul>
+                    <li>✅ Multi-select checkboxes on boards</li>
+                    <li>✅ Changelog generation with Rich Text support</li>
+                    <li>✅ Branch name slug generation</li>
+                    <li>✅ Deployment ticket management</li>
+                    <li>✅ Configurable categories and templates</li>
+                </ul>
+
+                <h4>Support</h4>
+                <p>For issues and feature requests, please contact Alexis GENEAU.</p>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="changelogs-generated">0</span>
+                        <span class="stat-label">Changelogs Generated</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="items-deployed">0</span>
+                        <span class="stat-label">Items Added to Deployment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="popup-footer">
+        <button class="btn btn-secondary" id="reset-settings">Reset Settings</button>
+        <button class="btn btn-primary" id="save-settings">Save Settings</button>
+    </footer>
+
+    <div id="status-message" class="status-message"></div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
